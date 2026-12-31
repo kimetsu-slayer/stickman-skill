@@ -110,6 +110,12 @@ Run via `.\.venv\Scripts\python.exe "cartoon-shorts\scripts\short.py" check`:
   4. **Test Ultra-Subtle (`-23` to `-25 dB`) Copyright-Safe Comedic BGM:** Layer a clean Meta Sound Collection / CapCut (`Ratio: 9:16`) lighthearted comedy loop at publish to amplify punchlines, Haha reactions, and shares (keep C++ master clean Voice + Foley!).
 - **C++ Gotchas Newly Fixed (`assets_ph/pinoy_cast.h`):** Non-car seated poses (`pose = "driveFront"`, `.seated = true`, without `seatDriver()`) automatically hide the car seatbelt (`if (!ring.on) now.f.belt = false;`); always set `.talk = "off"` on non-speaking characters.
 
-### Next Session Resume Point
-1. **Check Episode 2 Final 24-Hour Peak** on `facebook.com/kwentukutu` (and finish clicking `Invite` on all new reactors!).
-2. **Produce Episode 3 for `Kwentukutu`:** Top recommended concept = **`"PARA PO! (Pero Mahina ang Boses)"`** (`42–46s` showcasing our 3D driving `jeepney` + `pinoyStreet` — instant Frame-0 motion + 971K-view proven Pinoy psychology niche + *"nag-scroll sa Settings"* comment/share magnet!), OR **`"Utos ni Nanay sa Tindahan"`** (Aling Nena's Sari-Sari Store + sukli/listahan comment trigger). Run full 6-Gate QC + `@kwentukutu` watermark + Split-Frame thumbnail!
+### Next Session Resume Point (Fresh Context — 2027-01-01)
+1. **Track A — Launch Page #2 (User's Immediate Next Goal!):**
+   - User wants to launch a **2nd distinct Facebook Page** under their existing real personal FB profile (completely independent algorithm from `Kwentukutu`; zero cross-sharing/re-uploading between pages; if FB shows `"You have created too many Pages recently"`, stop after 1 try and wait 48h).
+   - **First Step in New Session:** Ask user to pick **Page #2 Genre** from `BRAND_BIBLE.md` (**A: Real-Life Pinoy Sad / Drama** — e.g. *"Yung Sirang Relo ni Tatay"*, *"Extra Rice"*, *"Huling Load"* — OR **B: 2nd-Watch Plot Twist / Moral Dilemma** — hidden visual clues + *"Sino ang mali?"* debate comments).
+   - **Build Complete Distinct Brand Kit BEFORE Clicking "Create Page":** New brand name & `@handle`, **distinct color palette/mood** (clearly separated from `Kwentukutu`'s bright yellow/red comedy identity!), **distinct new characters/outfits** added cleanly to `assets_ph/pinoy_cast.h`, `1080×1080` Profile Photo, `1640×624` Cover Photo, `1080×1920` `@handle` Watermark PNG, and locked Thumbnail spec saved in `brand/<page2-slug>/BRAND_DESIGN_SYSTEM.md`.
+   - Then produce **Page #2 Episode 1** applying ALL proven Episode 2 viral rules right from Day 1 (`0:00.05` hook + Frame-0 motion + 3s muted-friendly banner + tight `40–52s` pacing + built-in comment/share trigger + 6-Gate QC!).
+2. **Track B — Continue Scaling `Kwentukutu` (`@kwentukutu`):**
+   - Audit **Episode 2's final 24-hour Insights** (`3,651` views at 6h and climbing!) and finish clicking `Invite` on all reactors.
+   - Produce **Episode 3** (top recommended: **`"PARA PO! (Pero Mahina ang Boses)"`** `42–46s` showcasing our 3D driving `jeepney` + `pinoyStreet` — Frame-0 motion + *"nag-scroll sa Settings"* comment/share trigger + subtle `-23 dB` copyright-safe comedic BGM test!).
