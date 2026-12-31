@@ -93,19 +93,23 @@ Run via `.\.venv\Scripts\python.exe "cartoon-shorts\scripts\short.py" check`:
 
 ---
 
-## 6. Live Performance Tracker & Exact Resume Point
+## 6. Live Performance Tracker & Exact Episode 3 Growth Plan
 
-| Ep | Title | Runtime | Early Reach | Reactions | Key Data Takeaway |
-| :- | :--- | :-: | :--- | :-: | :--- |
-| **Ep 1** | *"Lagi Siyang Nakatitig Sa'kin"* | `73.0s` | `351` views (`11h`, flatlined) | `1` (`0.28%`, `0` comments/shares) | Strong `0:15→1:10` flat retention once hooked (`0.00%` hide rate, `1` follow), but **`0:02` cliff** (`58%` drop before `0:03`) + `21%` avg watched + slow `0:28` first twist. |
-| **Ep 2** | *"OTW Na Ako, Promise!"* | `40.9s` | **`452+` views in `~1h`** *(still climbing; check 24h!)* | **`4`** (`~0.9%`, ❤️ + 😂) | **Killed the `0:02` cliff** (`0:00.05` loud hook + 3s yellow banner), beat Ep 1's 11h reach in `<48m` (`3×` faster reactions). **New Ep 3 rule:** never leave a `>1.0s` silent voice gap right before the final twist (prevents false-ending swipes!). |
+| Ep | Title | Runtime | Views / Viewers | 3s Hold / Avg % Watched | Replays / Watch Time | Engagement | Key Data Takeaway |
+| :- | :--- | :-: | :--- | :---: | :---: | :--- | :--- |
+| **Ep 1** | *"Lagi Siyang Nakatitig Sa'kin"* | `73.0s` | `351` / `300` (`11h`, flatlined) | `42.2%` / `21%` (`15s`) | `1.17x` / `1h 18m` | `1` react (`0` Haha), `0` clicks, `0` shares, `1` follow | Flat `0:15→1:10` retention once hooked (`0.00%` hide rate), but **`0:02` cliff** (`58%` drop before `0:03`) + slow `0:28` first twist. |
+| **Ep 2** | *"OTW Na Ako, Promise!"* | `40.9s` | **`3,651` / `2,615`** (`6h`, **still climbing!** `99.8%` non-followers) | **`52.7%` / `45%` (`19s`)** (`33.3%` @ 20s; `32%` @ `0:30→0:40`!) | **`1.40x` / `14h 01m`** | **`23` reacts (`9 😂`, `9 👍`, `4 ❤️`)**, `9` clicks, `2` follows, `0` viewer comments, `0` shares | **10.4× BREAKTHROUGH — broke out of 300-view sandbox on Video #2!** `0:00.05` loud hook + 3s yellow banner + `41s` tight pacing + 3D electric fan pull-out twist drove **40% replays** & **10.7× watch time**. **Remaining bottleneck for `3.6K → 50K+`:** `0` Shares & `0` Viewer Comments! |
 
-### Locked Playbook Additions (From Ep 1 + Ep 2 Live Data)
-- **FB Insights Lag Note:** Always wait **12–24 hours** before judging `3-second views`, `Average % watched`, and the full retention curve (early graphs only sample the first few viewers).
-- **Growth Habits:** Use **`2 Core + 3 Fresh Topic`** rotated hashtags (never copy-paste identical blocks), post & **Pin** a short natural Taglish `"Tag mo..."` comment within 1 minute, and click **`Invite`** on every organic stranger who reacts to convert early viewers into followers!
-- **Ep 3 Experiment:** Test layering ultra-subtle (`-23` to `-25 dB`) copyright-safe comedic BGM (via CapCut `Ratio: 9:16` or Meta Sound Collection) + zero silent pre-twist gap!
-- **C++ Gotchas Newly Fixed (`assets_ph/pinoy_cast.h`):** Non-car seated poses (`pose = "driveFront"`, `.seated = true`, without `seatDriver()`) now automatically hide the car seatbelt (`if (!ring.on) now.f.belt = false;`); always set `.talk = "off"` on characters who aren't currently speaking on the audio track!
+### Locked Playbook & Exact Episode 3 Growth Plan (`3.6K → 50K+` Target!)
+- **Keep What Just 10×'d Our Reach:**
+  - `40–48s` tight zero-filler runtime · `0:00.05` loud in-media-res hook + 3s muted-friendly yellow top banner (below `@kwentukutu` at `10.8%` Y) · first laugh by `0:06–0:08` · rewatchable 3D visual twist (`1.40x` replays!) · `2 Core + 3 Fresh Topic` rotated hashtags · click **`Invite`** on every organic reactor (`23+` invites!).
+- **4 Targeted Upgrades to Unlock `Shares`, `Viewer Comments`, & `65%+` 3s Hold in Episode 3:**
+  1. **Physical Movement in Frame 0 (`0:00–0:01`):** Open on dynamic motion (e.g., bouncing 3D Jeepney on sunny Pinoy street or frantic action) instead of a static sitting talking head to push 3s hold from `52.7% → 65%+`.
+  2. **Built-In Comment-Magnet & Share Trigger:** Bake in 1 unmistakable *"Gawain mo rin ba 'to?"* Pinoy embarrassment detail (e.g., pretending to scroll phone **Settings** after missing your jeepney stop!) OR a subtle Pinoy math/sukli debate hook so viewers organically comment & send to Messenger GCs.
+  3. **Zero `>1.0s` Silent Voice Gap Before Final Twist:** Keep pre-twist pause `≤0.45s` or bridge with an open-loop line (*"Pero ang hindi nila alam..."*) so viewers never mistake silence for the end of the Reel.
+  4. **Test Ultra-Subtle (`-23` to `-25 dB`) Copyright-Safe Comedic BGM:** Layer a clean Meta Sound Collection / CapCut (`Ratio: 9:16`) lighthearted comedy loop at publish to amplify punchlines, Haha reactions, and shares (keep C++ master clean Voice + Foley!).
+- **C++ Gotchas Newly Fixed (`assets_ph/pinoy_cast.h`):** Non-car seated poses (`pose = "driveFront"`, `.seated = true`, without `seatDriver()`) automatically hide the car seatbelt (`if (!ring.on) now.f.belt = false;`); always set `.talk = "off"` on non-speaking characters.
 
 ### Next Session Resume Point
-1. **Audit Episode 2 Final 24-Hour Insights** (`3-second views`, `Average % watched`, `Shares`, `Follows`) on `facebook.com/kwentukutu` to measure the exact lift over Episode 1.
-2. **Produce Episode 3 for `Kwentukutu`:** Pick the next 18–45yo hyper-relatable Pinoy comedy (e.g., **`"PARA PO! (Pero Mahina ang Boses)"`** showcasing our 3D driving `jeepney` + `pinoyStreet`, OR **`"Utos ni Nanay sa Tindahan"`** at Aling Nena's Sari-Sari Store), apply all locked retention rules (`content/MASTER_SCRIPT_GUIDE.md` Section 4), run 6-Gate QC, and package with `@kwentukutu` watermark + Split-Frame thumbnail!
+1. **Check Episode 2 Final 24-Hour Peak** on `facebook.com/kwentukutu` (and finish clicking `Invite` on all new reactors!).
+2. **Produce Episode 3 for `Kwentukutu`:** Top recommended concept = **`"PARA PO! (Pero Mahina ang Boses)"`** (`42–46s` showcasing our 3D driving `jeepney` + `pinoyStreet` — instant Frame-0 motion + 971K-view proven Pinoy psychology niche + *"nag-scroll sa Settings"* comment/share magnet!), OR **`"Utos ni Nanay sa Tindahan"`** (Aling Nena's Sari-Sari Store + sukli/listahan comment trigger). Run full 6-Gate QC + `@kwentukutu` watermark + Split-Frame thumbnail!

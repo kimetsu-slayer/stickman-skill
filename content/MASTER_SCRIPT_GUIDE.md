@@ -56,13 +56,14 @@ lateRush   | 3.0 | Classroom aisle (3D room)    | Jude hurries in (walk=1, 2m/s)
 
 ## 4. Live FB Reels Data Learnings (Auto-Applied to Ep 3+)
 
-> Real data distilled from `@kwentukutu` Episode 1 (`73s`, `351` views / `11h`, `0:02` cliff) vs. Episode 2 (`40.9s`, `452+` views / `~1h`, `0:00–0:03` cliff eliminated):
+> Verified data from `@kwentukutu` **Ep 1** (`73s`, `351` views / `11h`, `42.2%` 3s hold, `21%` avg watched, `1` react) → **Ep 2** (`40.9s`, **`3,651` views in `6h`**, **`52.7%` 3s hold**, **`45%` avg watched**, **`1.40x` replays**, **`14h 01m` watch time**, **`23` reacts** — **10.4× breakthrough!**):
 
-1. **Kill the `0:02` Cold-Feed Cliff:** Start at `0:00.05` with loud, urgent in-media-res dialogue (zero polite filler like *"Hindi naman sa nagmamayabang..."*) **+** a bold **3-second Muted-Friendly Top Hook Banner** (positioned cleanly below `@kwentukutu` at `10.8%` Y) so silent-autoplay FB scrollers stop immediately.
+1. **Kill the `0:01–0:02` Cold-Feed Cliff (+ Frame-0 Motion!):** Start at `0:00.05` with loud in-media-res dialogue (zero polite filler) **+** a bold **3-second Muted-Friendly Top Hook Banner** (below `@kwentukutu` at `10.8%` Y) **+** physical movement/action in Frame 0 (e.g., moving vehicle or frantic action) to push 3s hold from `52.7% → 65%+`.
 2. **Deliver the First Laugh by `0:06–0:08`:** Use rapid Ping-Pong cuts (`4–6s` setup → instant visual payoff) instead of waiting `25s` for the first twist.
-3. **Never Leave a `>1.0s` Silent Voice Gap Right Before the Final Twist:** If speech stops for `1.5–2.0s` right after a high-energy line (before the final reveal), viewers mistake it for the end of the Reel and swipe `1–2s` before the payoff! Keep pre-twist pauses tight (`0.35–0.45s` max) OR bridge with an explicit open-loop line (*"Pero ang hindi nila alam..."*).
-4. **Target `40s–52s` Zero-Filler Pacing for New-Page Growth:** Maximizes Average % Watched and replay velocity while Meta maps the page's core 18–45yo PH demographic.
-5. **Voice-Locked Acting & Instant Character Differentiation:** Only enable `.talk` on the character speaking in the audio track (`talk = "off"` during narrator/other-character voiceover), and never give two characters identical room templates or identical outfits in the same episode.
+3. **Bake In a Built-In Comment-Magnet & Share Trigger (`3.6K → 50K+` Lever!):** Ep 2 hit `3.6K` views with `0` viewer comments & `0` shares. Every Ep 3+ script MUST include an unmistakable *"Gawain mo rin ba 'to?"* hyper-specific Pinoy behavior (e.g., scrolling phone Settings when missing your jeepney stop) or subtle Pinoy math/debate detail that compels viewers to comment and share to Messenger GCs.
+4. **Never Leave a `>1.0s` Silent Voice Gap Right Before the Final Twist:** Keep pre-twist pauses tight (`≤0.45s`) or bridge with an open-loop line (*"Pero ang hindi nila alam..."*) so viewers never mistake silence for the end of the Reel.
+5. **Target `40s–48s` Zero-Filler Pacing + Rewatchable Visual Twist:** Proved `45%` avg watched and `1.40x` replay rate on Ep 2! Optionally layer ultra-subtle (`-23` to `-25 dB`) copyright-safe comedic BGM at publish to amplify comedy rhythm and share rate.
+6. **Voice-Locked Acting & Instant Character Differentiation:** Only enable `.talk` on the character speaking on the audio track (`talk = "off"` during voiceover), and never reuse identical room templates or identical outfits across two characters in the same episode.
 
 ---
 
