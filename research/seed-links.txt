@@ -1,0 +1,34 @@
+# R&D Seed Links & Target Channels
+# Pwede kang magdagdag dito ng kahit anong YouTube channel URL, YouTube video/Shorts URL,
+# o public TikTok/FB stickman peg na makikita mo sa feed mo!
+
+[YOUTUBE_PH_STORYTELLING_BENCHMARKS]
+# GMA Network - Barangay LS 97.1 (Barangay Love Stories, Talk to Papa, Liham ng Gabi)
+# ABS-CBN - MOR Entertainment (Dear MOR, MORe Stories)
+# MBC - Love Radio Manila (Raqi's Secret Files, Top Secrets)
+# Note: Used STRICTLY for R&D (hooks, pacing, emotional triggers, comment analysis).
+# Never directly copy or retell specific episodes.
+https://www.youtube.com/@BarangayLS971
+https://www.youtube.com/@MOREntertainmentPH
+https://www.youtube.com/@Loveradiomanila
+
+[YOUTUBE_SEARCH_QUERIES]
+stickman story tagalog
+pinoy stickman stories
+kwentong stickman
+stickman plot twist shorts
+stickman sad story shorts
+relatable stickman comedy shorts
+
+[REDDIT_PH_SUBREDDITS]
+OffMyChestPH
+AkoBaYungGago
+CasualPH
+AskPH
+
+[MANUAL_FEED_PEGS]
+# I-paste mo dito ang mga TikTok / FB Reels / IG Reels stickman pages o video links na gusto mong i-analyze natin:
+https://www.facebook.com/share/v/1EZZEYf1Jg/
+https://www.facebook.com/share/v/1QsdBrDQhX/
+https://www.facebook.com/share/v/1LYt4vFZ5t/
+https://www.facebook.com/share/v/1eef6pGiYo/

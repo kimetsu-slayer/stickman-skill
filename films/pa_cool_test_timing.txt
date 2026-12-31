@@ -1,0 +1,4 @@
+strut     2.20 1
+smugClose 1.80 1
+carBlast  1.45 1
+ruined    2.65 1
