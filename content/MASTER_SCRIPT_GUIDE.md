@@ -54,7 +54,19 @@ lateRush   | 3.0 | Classroom aisle (3D room)    | Jude hurries in (walk=1, 2m/s)
 
 ---
 
-## 4. `cartoon-shorts` Caption & Retiming Convention
+## 4. Live FB Reels Data Learnings (Auto-Applied to Ep 3+)
+
+> Real data distilled from `@kwentukutu` Episode 1 (`73s`, `351` views / `11h`, `0:02` cliff) vs. Episode 2 (`40.9s`, `452+` views / `~1h`, `0:00–0:03` cliff eliminated):
+
+1. **Kill the `0:02` Cold-Feed Cliff:** Start at `0:00.05` with loud, urgent in-media-res dialogue (zero polite filler like *"Hindi naman sa nagmamayabang..."*) **+** a bold **3-second Muted-Friendly Top Hook Banner** (positioned cleanly below `@kwentukutu` at `10.8%` Y) so silent-autoplay FB scrollers stop immediately.
+2. **Deliver the First Laugh by `0:06–0:08`:** Use rapid Ping-Pong cuts (`4–6s` setup → instant visual payoff) instead of waiting `25s` for the first twist.
+3. **Never Leave a `>1.0s` Silent Voice Gap Right Before the Final Twist:** If speech stops for `1.5–2.0s` right after a high-energy line (before the final reveal), viewers mistake it for the end of the Reel and swipe `1–2s` before the payoff! Keep pre-twist pauses tight (`0.35–0.45s` max) OR bridge with an explicit open-loop line (*"Pero ang hindi nila alam..."*).
+4. **Target `40s–52s` Zero-Filler Pacing for New-Page Growth:** Maximizes Average % Watched and replay velocity while Meta maps the page's core 18–45yo PH demographic.
+5. **Voice-Locked Acting & Instant Character Differentiation:** Only enable `.talk` on the character speaking in the audio track (`talk = "off"` during narrator/other-character voiceover), and never give two characters identical room templates or identical outfits in the same episode.
+
+---
+
+## 5. `cartoon-shorts` Caption & Retiming Convention
 
 - **Captions in C++ (`films/<name>.cpp`):**
   ```cpp

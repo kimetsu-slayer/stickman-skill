@@ -93,10 +93,19 @@ Run via `.\.venv\Scripts\python.exe "cartoon-shorts\scripts\short.py" check`:
 
 ---
 
-## 6. Exact Resume Point & Data-Backed Lessons Learned (From Ep 1 FB Insights → Applied in Ep 2!)
-1. **Ep 1 → Ep 2 Retention Upgrades (Keep Using on Ep 3+!):**
-   - Ep 1 FB Insights (`351` views, `0.00%` hide rate, flat retention `0:15→1:10` once hooked!) revealed a **`0:02` hook cliff** (58% swiped before 0:03) + `21%` avg watched on `73s` + `0` shares/comments.
-   - **Upgraded Viral Flow (Locked for Ep 2+):** Start at `0:00.05` with loud in-media-res energy + **3s muted-friendly top hook banner** (below `@kwentukutu` at `10.8%`), deliver **first laugh by `0:06–0:08`**, target **`40–52s`** tight zero-filler comedy for early page growth, use **2 Core + 3 Fresh Topic rotated hashtags** (never copy-paste identical tags!), and **always post & pin a non-bait question comment within 1 minute**.
-   - **C++ Gotchas Newly Fixed (`assets_ph/pinoy_cast.h`):** Non-car seated poses (`pose = "driveFront"`, `.seated = true`, without `seatDriver()`) now automatically hide the car seatbelt (`if (!ring.on) now.f.belt = false;`); always set `.talk = "off"` on characters who aren't currently speaking on the audio track!
-2. **Compare Ep 1 vs. Ep 2 FB Reels Insights (After 24h):** Check 3-second hold rate, Average % Watched, Shares (Messenger GC sends), and Comments on `facebook.com/kwentukutu`!
-3. **Next Milestone — Episode 3 for `Kwentukutu`:** Pick the next 18–45yo hyper-relatable Pinoy comedy (e.g., **`"PARA PO! (Pero Mahina ang Boses)"`** showcasing our 3D driving `jeepney` + `pinoyStreet`, OR **`"Utos ni Nanay sa Tindahan"`** at Aling Nena's Sari-Sari Store), apply the `40–50s` `0:00.05` hook + `0:06` first-laugh formula, run 6-Gate QC, and package with matching `Kwentukutu` watermark + Split-Frame thumbnail!
+## 6. Live Performance Tracker & Exact Resume Point
+
+| Ep | Title | Runtime | Early Reach | Reactions | Key Data Takeaway |
+| :- | :--- | :-: | :--- | :-: | :--- |
+| **Ep 1** | *"Lagi Siyang Nakatitig Sa'kin"* | `73.0s` | `351` views (`11h`, flatlined) | `1` (`0.28%`, `0` comments/shares) | Strong `0:15→1:10` flat retention once hooked (`0.00%` hide rate, `1` follow), but **`0:02` cliff** (`58%` drop before `0:03`) + `21%` avg watched + slow `0:28` first twist. |
+| **Ep 2** | *"OTW Na Ako, Promise!"* | `40.9s` | **`452+` views in `~1h`** *(still climbing; check 24h!)* | **`4`** (`~0.9%`, ❤️ + 😂) | **Killed the `0:02` cliff** (`0:00.05` loud hook + 3s yellow banner), beat Ep 1's 11h reach in `<48m` (`3×` faster reactions). **New Ep 3 rule:** never leave a `>1.0s` silent voice gap right before the final twist (prevents false-ending swipes!). |
+
+### Locked Playbook Additions (From Ep 1 + Ep 2 Live Data)
+- **FB Insights Lag Note:** Always wait **12–24 hours** before judging `3-second views`, `Average % watched`, and the full retention curve (early graphs only sample the first few viewers).
+- **Growth Habits:** Use **`2 Core + 3 Fresh Topic`** rotated hashtags (never copy-paste identical blocks), post & **Pin** a short natural Taglish `"Tag mo..."` comment within 1 minute, and click **`Invite`** on every organic stranger who reacts to convert early viewers into followers!
+- **Ep 3 Experiment:** Test layering ultra-subtle (`-23` to `-25 dB`) copyright-safe comedic BGM (via CapCut `Ratio: 9:16` or Meta Sound Collection) + zero silent pre-twist gap!
+- **C++ Gotchas Newly Fixed (`assets_ph/pinoy_cast.h`):** Non-car seated poses (`pose = "driveFront"`, `.seated = true`, without `seatDriver()`) now automatically hide the car seatbelt (`if (!ring.on) now.f.belt = false;`); always set `.talk = "off"` on characters who aren't currently speaking on the audio track!
+
+### Next Session Resume Point
+1. **Audit Episode 2 Final 24-Hour Insights** (`3-second views`, `Average % watched`, `Shares`, `Follows`) on `facebook.com/kwentukutu` to measure the exact lift over Episode 1.
+2. **Produce Episode 3 for `Kwentukutu`:** Pick the next 18–45yo hyper-relatable Pinoy comedy (e.g., **`"PARA PO! (Pero Mahina ang Boses)"`** showcasing our 3D driving `jeepney` + `pinoyStreet`, OR **`"Utos ni Nanay sa Tindahan"`** at Aling Nena's Sari-Sari Store), apply all locked retention rules (`content/MASTER_SCRIPT_GUIDE.md` Section 4), run 6-Gate QC, and package with `@kwentukutu` watermark + Split-Frame thumbnail!
