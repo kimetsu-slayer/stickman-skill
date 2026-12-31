@@ -135,6 +135,35 @@ std::shared_ptr<World> streetJeepShot() {
   return w;
 }
 
+// Shot 7: Episode 2 New Custom Pinoy Props + Daytime Bedroom Variant Showcase
+std::shared_ptr<World> ep002PropsShot() {
+  auto w = std::make_shared<World>("cityDay");
+  w->sun({0.45, 0.82, 0.55});
+  w->look.face.cast = "#f8ecd8";
+  breathe(*w, {.place = "room"});
+  w->add(ph::pinoyBedroomStyled(*w, "#c7d6c2", "#3b6b5d", true, false, "DEC"));
+  w->add(ph::electricFan(*w, {0.42, 0, -1.15}, -0.45, false, "#3e92d6", false));
+
+  // New Episode 2 Pinoy Props laid out cleanly for full-res visual inspection!
+  w->add(ph::alarmPhone({-0.45, 0.62, -1.45}, 0.25, -0.35, "12:56"));
+  w->add(ph::pinoyMealPlate({1.02, 0.785, -1.48}, 0.08));
+  w->add(ph::patisBottle({1.36, 0.785, -1.45}, -0.25));
+  w->add(ph::timba({-0.45, 0, -0.45}, "#d94b3e"));
+  w->add(ph::tabo({-0.12, 0.0, -0.28}, 0.4, "#3498e0"));
+  w->add(ph::bathTowel({-1.15, 0.60, -0.65}, 0.15, "#f4efe2", "#3a78b8"));
+
+  // Crisp glowing UI cards (Hook Banner + GC Voice Note Bubble + Sent Photo Card)
+  w->add(ph::hookBannerCard("YUNG BARKADA MONG", "\"OTW NA\" DAW!", {0.15, 2.28, -0.65}, 0, 1.38, 0.38));
+  w->add(ph::gcBubbleCard("MARCO", "M", "#2f8254", "\"OTW na bro! Traffic!\"", true, {0.15, 1.84, -0.65}, 0, 1.42, 0.44));
+  w->add(ph::gcPhotoCard({0.15, 1.30, -0.65}, 0, 1.18, 0.52));
+
+  w->nearShadow = {{0, 0.8, -1.0}, 10};
+  w->camera = cameraPath({
+    {.t = 0, .p = {0.15, 1.38, 2.15}, .look = vec3{0.15, 1.28, -0.95}, .fov = 66, .creep = 0.0}
+  });
+  return w;
+}
+
 }  // namespace
 
 RK_SCENE(pinoy_sets_sheet) {
@@ -145,5 +174,6 @@ RK_SCENE(pinoy_sets_sheet) {
     {"sala",       2.0, salaShot},
     {"bedroom",    2.0, bedroomShot},
     {"street_jeep", 2.0, streetJeepShot},
+    {"ep002_props", 2.0, ep002PropsShot},
   });
 }

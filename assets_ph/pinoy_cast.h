@@ -1259,6 +1259,7 @@ struct Actor {
     const bool lapOn = lap[0] && (o.seated || inSeat > 0.985);
     now.f.lap = lapOn;
     if (!o.seated && lap[0]) { lap[0]->visible = lap[1]->visible = lapOn; now.f.belt = false; }
+    if (!ring.on) now.f.belt = false;  // only draw car seatbelt when seated inside a vehicle via seatDriver()
     if (o.seated && now.f.slam > 0) now.at.x -= 0.05 * now.f.slam;
     card->local = flat;
     vec3 was = node->pos; node->pos = now.at;

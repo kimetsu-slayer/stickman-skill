@@ -6,6 +6,7 @@
 #include "kit.h"
 #include "../assets_ph/pinoy_cast.h"
 #include "../assets_ph/pinoy_props.h"
+#include "../assets_ph/pinoy_rooms.h"
 #include "../assets_ph/pinoy_school.h"
 #include "../assets_ph/pinoy_street.h"
 #include "../assets_ph/pinoy_vehicles.h"
@@ -121,6 +122,61 @@ std::shared_ptr<World> thumbClaireShot() {
   return w;
 }
 
+// 5. Episode 2 Thumbnail Top Half: Renz yelling at phone against sunny sky ("SA GROUP CHAT: OTW NA AKO!") — caption-free!
+std::shared_ptr<World> thumbEp2TopShot() {
+  auto w = std::make_shared<World>("cityDay");
+  w->sun({0.35, 0.85, 0.55});
+  w->look.face.cast = "#f8edd9";
+  breathe(*w, {.place = "city"});
+
+  // Bright PH afternoon sky + fluffy clouds backdrop
+  Tex skyTex = tex(420, 280, [](Canvas& c) {
+    c.fillStyle("#7ec2f4"); c.fillRect(0, 0, 420, 280);
+    c.fillStyle("#b5e0fc"); c.fillRect(0, 155, 420, 125);
+    c.fillStyle("rgba(255,253,248,0.92)");
+    c.beginPath(); c.arc(90, 95, 38, 0, 2 * PI); c.arc(134, 88, 46, 0, 2 * PI); c.arc(180, 98, 34, 0, 2 * PI); c.fill();
+    c.beginPath(); c.arc(295, 118, 32, 0, 2 * PI); c.arc(336, 112, 40, 0, 2 * PI); c.arc(374, 122, 28, 0, 2 * PI); c.fill();
+  });
+  w->add(decal(skyTex, 6.0, 4.2, {0, 1.55, -2.4}, {.emit = 0.94}));
+
+  auto renz = ph::actor(*w, ph::profile("kuya", ph::Outfit::PambahaySando, "#e8edf2"),
+                        {.at = {-0.08, 0.0, -0.45}, .base = 0.0, .turn = 0.25});
+  vec3 phonePos = {0.30, 1.32, -0.22};
+  w->add(ph::smartphone(phonePos, -0.35, -0.15, true));
+  renz->key({.t = 0, .dur = 0, .face = "smug", .pose = "relaxed", .yaw = 0.14, .tilt = -4,
+             .gripR = phonePos, .wind = 0.92}).live(*w);
+
+  w->nearShadow = {{0, 1.0, -0.45}, 8};
+  w->camera = cameraPath({
+    {.t = 0, .p = {0.02, 1.54, 1.58}, .look = vec3{0.0, 1.52, -0.45}, .fov = 50}
+  });
+  return w;
+}
+
+// 6. Episode 2 Thumbnail Bottom Half: Paolo sweating in tiled Pinoy CR holding bright blue TABO + phone! — caption-free!
+std::shared_ptr<World> thumbEp2BotShot() {
+  auto w = std::make_shared<World>("cityDay");
+  w->sun({0.35, 0.85, 0.45});
+  w->look.face.cast = "#f8f0e4";
+  breathe(*w, {.place = "room"});
+  w->add(ph::pinoyCR(*w));
+
+  auto paolo = ph::actor(*w, ph::profile("paolo", ph::Outfit::PambahaySando, "#cce5f6"),
+                         {.at = {0.10, 0, -0.68}, .base = 0.0, .turn = 0.35});
+  vec3 taboHandle = {-0.28, 0.98, -0.42};
+  vec3 phonePos   = {0.34, 1.18, -0.38};
+  w->add(ph::tabo({-0.44, 0.87, -0.42}, 0.12, "#2f94e0"));
+  w->add(ph::smartphone(phonePos, -0.35, -0.15, true));
+  paolo->key({.t = 0, .dur = 0, .face = "wince", .eyes = "wide", .mouth = "gritted",
+              .pose = "relaxed", .sweat = 1.0, .gripL = taboHandle, .gripR = phonePos}).live(*w);
+
+  w->nearShadow = {{0, 0.8, -0.8}, 8};
+  w->camera = cameraPath({
+    {.t = 0, .p = {0.02, 1.30, 1.44}, .look = vec3{-0.05, 1.12, -0.85}, .fov = 60}
+  });
+  return w;
+}
+
 }  // namespace
 
 RK_SCENE(kwentukutu_brand) {
@@ -129,5 +185,7 @@ RK_SCENE(kwentukutu_brand) {
     {"cover_ensemble", 1.0, coverEnsembleShot},
     {"thumb_marco",    1.0, thumbMarcoShot},
     {"thumb_claire",   1.0, thumbClaireShot},
+    {"thumb_ep2_top",  1.0, thumbEp2TopShot},
+    {"thumb_ep2_bot",  1.0, thumbEp2BotShot},
   });
 }

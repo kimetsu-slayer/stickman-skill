@@ -210,7 +210,7 @@ inline N schoolArmchair(vec3 at, double yaw = 0) {
 }
 
 // ------------------------------------------------------------------ Iconic Live Spinning Pinoy Electric Fan
-inline N electricFan(World& w, vec3 at, double yaw = 0, bool wallMounted = false, const std::string& bladeCol = "#4b95cf") {
+inline N electricFan(World& w, vec3 at, double yaw = 0, bool wallMounted = false, const std::string& bladeCol = "#4b95cf", bool oscillate = true) {
   N root = group();
   root->pos = at;
   root->rot = euler(0, yaw, 0);
@@ -258,10 +258,10 @@ inline N electricFan(World& w, vec3 at, double yaw = 0, bool wallMounted = false
   head->add(rotor);
   root->add(head);
 
-  // Live spin + gentle oscillation!
-  w.tick([rotor, head, wallMounted](double t, World&) {
-    rotor->rot = euler(0, 0, t * 22.0);
-    double osc = std::sin(t * 0.85) * 0.42;
+  // Live spin + optional gentle oscillation!
+  w.tick([rotor, head, wallMounted, oscillate](double t, World&) {
+    rotor->rot = euler(0, 0, t * 24.0);
+    double osc = oscillate ? std::sin(t * 0.85) * 0.42 : 0.0;
     head->rot = euler(wallMounted ? 0.24 : 0.0, osc, 0);
   });
   return root;
@@ -275,6 +275,248 @@ inline N coffeeMug(vec3 at, const std::string& col = "#d85742") {
   g->add(mesh(cylinderGeo(0.048, 0.044, 0.10, 18), ceramic, {0, 0.05, 0}));
   g->add(mesh(torusGeo(0.028, 0.008, 8, 16, PI), ceramic, {0.046, 0.052, 0}, euler(0, 0, -PI / 2)));
   return g;
+}
+
+// ------------------------------------------------------------------ Iconic Pinoy Plastic Tabo (Water Dipper)
+inline N tabo(vec3 at, double yaw = 0, const std::string& col = "#3498e0") {
+  N g = group();
+  g->pos = at;
+  g->rot = euler(0, yaw, 0);
+  Mat plastic = surf(col, {.pattern = Pat::Paint, .rough = 0.34, .side = Side::Double, .local = true});
+  Mat rim     = surf("#2478b8", {.pattern = Pat::Paint, .rough = 0.32, .local = true});
+  Mat water   = surf("#9fdcf8", {.pattern = Pat::Paint, .rough = 0.15, .opacity = 0.78, .blend = Blend::Alpha, .local = true});
+  // Tapered dipper bowl (wider at top)
+  g->add(mesh(cylinderGeo(0.088, 0.064, 0.135, 22), plastic, {0, 0.068, 0}));
+  g->add(mesh(torusGeo(0.089, 0.008, 8, 22), rim, {0, 0.135, 0}, euler(PI / 2, 0, 0)));
+  // Water fill inside bowl
+  g->add(mesh(cylinderGeo(0.080, 0.075, 0.014, 18), water, {0, 0.108, 0}));
+  // Iconic Pinoy extended flat-ish grip handle protruding along +x
+  g->add(box({0.145, 0.024, 0.032}, {0.148, 0.118, 0}, plastic, {.r = 0.008, .rot = {0, 0, 0.10}}));
+  g->add(mesh(torusGeo(0.014, 0.005, 6, 12), rim, {0.215, 0.125, 0}, euler(PI / 2, 0, 0)));  // hanging hole
+  return g;
+}
+
+// ------------------------------------------------------------------ Classic Pinoy Plastic Timba (Bathroom Bucket)
+inline N timba(vec3 at, const std::string& col = "#d94b3e") {
+  N g = group();
+  g->pos = at;
+  Mat plastic = surf(col, {.pattern = Pat::Paint, .rough = 0.42, .side = Side::Double, .local = true});
+  Mat rim     = surf("#b6362b", {.pattern = Pat::Paint, .rough = 0.38, .local = true});
+  Mat water   = surf("#8fd4f5", {.pattern = Pat::Paint, .rough = 0.14, .opacity = 0.80, .blend = Blend::Alpha, .local = true});
+  Mat wire    = surf("#cfd5dc", {.pattern = Pat::Metal, .rough = 0.3, .metal = 0.7, .local = true});
+  g->add(mesh(cylinderGeo(0.185, 0.142, 0.34, 24), plastic, {0, 0.17, 0}));
+  g->add(mesh(torusGeo(0.188, 0.012, 8, 24), rim, {0, 0.34, 0}, euler(PI / 2, 0, 0)));
+  g->add(mesh(cylinderGeo(0.172, 0.168, 0.016, 20), water, {0, 0.285, 0}));
+  g->add(mesh(torusGeo(0.19, 0.006, 6, 20, PI), wire, {0, 0.33, 0}, euler(0.45, 0, 0)));
+  return g;
+}
+
+// ------------------------------------------------------------------ Pinoy Lunch Plate (Kanin + Ulam + Spoon & Fork)
+inline N pinoyMealPlate(vec3 at, double yaw = 0) {
+  N g = group();
+  g->pos = at;
+  g->rot = euler(0, yaw, 0);
+  Mat plate = surf("#f7f4ec", {.pattern = Pat::Paint, .rough = 0.28, .local = true});
+  Mat rim   = surf("#3a6da8", {.pattern = Pat::Paint, .rough = 0.35, .local = true});
+  Mat rice  = surf("#fffdf8", {.pattern = Pat::Paint, .rough = 0.85, .local = true});
+  Mat ulam  = surf("#b5632a", {.pattern = Pat::Paint, .rough = 0.55, .local = true});
+  Mat sauce = surf("#8f3f1d", {.pattern = Pat::Paint, .rough = 0.42, .local = true});
+  Mat veg   = surf("#4e9445", {.pattern = Pat::Paint, .rough = 0.65, .local = true});
+  Mat metal = surf("#d4dbe2", {.pattern = Pat::Metal, .rough = 0.22, .metal = 0.85, .local = true});
+
+  // Ceramic plate + blue Pinoy rim stripe
+  g->add(mesh(cylinderGeo(0.155, 0.115, 0.022, 24), plate, {0, 0.011, 0}));
+  g->add(mesh(torusGeo(0.148, 0.005, 6, 24), rim, {0, 0.022, 0}, euler(PI / 2, 0, 0)));
+  // Fluffy mound of kanin (rice) on left half
+  g->add(box({0.112, 0.046, 0.102}, {-0.042, 0.036, 0.008}, rice, {.r = 0.022}));
+  g->add(mesh(sphereGeo(0.036, 12, 10), rice, {-0.045, 0.048, 0.005}));
+  // Fried ulam / adobo / chicken pieces on right half
+  g->add(box({0.072, 0.030, 0.052}, {0.048, 0.030, -0.015}, ulam, {.r = 0.012, .rot = {0, 0.35, 0}}));
+  g->add(box({0.058, 0.026, 0.046}, {0.036, 0.028, 0.042}, sauce, {.r = 0.010, .rot = {0, -0.25, 0}}));
+  g->add(mesh(sphereGeo(0.018, 10, 8), veg, {0.008, 0.028, -0.048}));
+  // Metal spoon & fork resting beside/across plate
+  g->add(bar({0.18, 0.012, 0.09}, {0.18, 0.012, -0.08}, 0.008, metal, true));
+  g->add(box({0.026, 0.007, 0.046}, {0.18, 0.014, -0.098}, metal, {.r = 0.003}));
+  g->add(bar({-0.18, 0.012, 0.09}, {-0.18, 0.012, -0.08}, 0.008, metal, true));
+  return g;
+}
+
+// ------------------------------------------------------------------ Iconic Amber Pinoy Patis Bottle
+inline N patisBottle(vec3 at, double yaw = 0) {
+  N g = group();
+  g->pos = at;
+  g->rot = euler(0, yaw, 0);
+  Mat glass = surf("#8c4414", {.pattern = Pat::Paint, .rough = 0.22, .local = true});
+  Mat cap   = surf("#f2c230", {.pattern = Pat::Paint, .rough = 0.40, .local = true});
+  // Classic tall Pinoy patis bottle silhouette
+  g->add(mesh(cylinderGeo(0.034, 0.034, 0.145, 18), glass, {0, 0.0725, 0}));
+  g->add(mesh(cylinderGeo(0.015, 0.034, 0.048, 18), glass, {0, 0.168, 0}));
+  g->add(mesh(cylinderGeo(0.015, 0.015, 0.045, 16), glass, {0, 0.214, 0}));
+  g->add(mesh(cylinderGeo(0.017, 0.017, 0.020, 16), cap, {0, 0.244, 0}));
+  // Bold red/yellow "PATIS" front label!
+  Tex lbl = tex(160, 110, [](Canvas& c) {
+    c.fillStyle("#d93228"); c.fillRect(0, 0, 160, 110);
+    c.fillStyle("#ffd644"); c.fillRect(0, 0, 160, 16); c.fillRect(0, 94, 160, 16);
+    c.fillStyle("#fffdf2"); c.font("Anton-Regular", 44); c.textAlign("center");
+    c.fillText("PATIS", 80, 72);
+  });
+  g->add(decal(lbl, 0.068, 0.056, {0, 0.078, 0.035}, {.local = true}));
+  return g;
+}
+
+// ------------------------------------------------------------------ Folded / Draped Pinoy Bath Towel
+inline N bathTowel(vec3 at, double yaw = 0, const std::string& col = "#f4efe2", const std::string& stripe = "#3a78b8") {
+  N g = group();
+  g->pos = at;
+  g->rot = euler(0, yaw, 0);
+  Mat cloth = surf(col, {.pattern = Pat::Paint, .rough = 0.88, .local = true});
+  Mat band  = surf(stripe, {.pattern = Pat::Paint, .rough = 0.85, .local = true});
+  // Soft draped U-fold towel (works resting on bed/chair OR slung over shoulder/held!)
+  g->add(box({0.26, 0.045, 0.42}, {0, 0.024, 0}, cloth, {.r = 0.018}));
+  g->add(box({0.265, 0.048, 0.045}, {0, 0.025, 0.13}, band, {.r = 0.008}));
+  g->add(box({0.265, 0.048, 0.045}, {0, 0.025, -0.13}, band, {.r = 0.008}));
+  return g;
+}
+
+// ------------------------------------------------------------------ Classic Red Twin-Bell Bedside Alarm Clock
+inline N alarmClock(vec3 at, double yaw = 0, const std::string& col = "#d9362e") {
+  N g = group();
+  g->pos = at;
+  g->rot = euler(0, yaw, 0);
+  Mat body   = surf(col, {.pattern = Pat::Paint, .rough = 0.35, .local = true});
+  Mat chrome = surf("#d6dce4", {.pattern = Pat::Metal, .rough = 0.22, .metal = 0.82, .local = true});
+  Mat dark   = surf("#241b1f", {.pattern = Pat::Paint, .rough = 0.6, .local = true});
+
+  // Two angled chrome feet
+  g->add(bar({-0.055, 0.035, 0}, {-0.078, 0.0, 0}, 0.014, chrome, true));
+  g->add(bar({0.055, 0.035, 0},  {0.078, 0.0, 0},  0.014, chrome, true));
+  // Round red alarm casing
+  g->add(mesh(cylinderGeo(0.088, 0.088, 0.062, 24), body, {0, 0.112, 0}, euler(PI / 2, 0, 0)));
+  g->add(mesh(torusGeo(0.088, 0.008, 8, 24), chrome, {0, 0.112, 0.030}));
+  // Classic twin chrome bells on top + center striker hammer
+  g->add(mesh(sphereGeo(0.034, 14, 10), chrome, {-0.066, 0.194, 0}));
+  g->add(mesh(sphereGeo(0.034, 14, 10), chrome, {0.066, 0.194, 0}));
+  g->add(bar({0, 0.192, 0}, {0, 0.228, 0}, 0.009, chrome, true));
+  g->add(mesh(sphereGeo(0.013, 10, 8), dark, {0, 0.232, 0}));
+  // Crisp white analog clock face pointing right at 1:00 PM!
+  Tex dial = tex(192, 192, [](Canvas& c) {
+    c.fillStyle("#fffdf6"); c.beginPath(); c.arc(96, 96, 86, 0, 2 * PI); c.fill();
+    for (int i = 0; i < 12; i++) {
+      double a = i * PI / 6.0;
+      line(c, {{96 + std::cos(a) * 64, 96 + std::sin(a) * 64}, {96 + std::cos(a) * 78, 96 + std::sin(a) * 78}}, Rgba("#2a1e22"), 5, false);
+    }
+    // 1:00 PM hands (minute straight up at 12, hour at 1, red alarm hand!)
+    line(c, {{96, 96}, {96, 36}}, Rgba("#241a1e"), 7, false);
+    line(c, {{96, 96}, {126, 52}}, Rgba("#241a1e"), 9, false);
+    line(c, {{96, 96}, {148, 118}}, Rgba("#d93228"), 4, false);
+    ell(c, 96, 96, 8, 8, 0, fillInk(Rgba("#d93228")));
+  });
+  g->add(decal(dial, 0.155, 0.155, {0, 0.112, 0.034}, {.emit = 0.22, .local = true}));
+  return g;
+}
+
+// ------------------------------------------------------------------ Ringing Bedside Alarm Phone ("12:56 PM ALARM!")
+inline N alarmPhone(vec3 at, double yaw = 0, double pitch = -0.55, const std::string& clockStr = "12:56") {
+  N g = group();
+  g->pos = at;
+  g->rot = euler(pitch, yaw, 0);
+  Mat body = surf("#1e222c", {.pattern = Pat::Metal, .rough = 0.35, .metal = 0.5, .local = true});
+  g->add(box({0.088, 0.172, 0.012}, {0, 0, 0}, body, {.r = 0.007}));
+  Tex scr = tex(180, 320, [clockStr](Canvas& c) {
+    c.fillStyle("#2a1216"); c.fillRect(0, 0, 180, 320);
+    c.fillStyle("#e83e33"); c.beginPath(); c.roundRect(14, 24, 152, 42, 12); c.fill();
+    c.fillStyle("#fffaf0"); c.font("ArchivoBlack-Regular", 22); c.textAlign("center");
+    c.fillText("ALARM #5!", 90, 53);
+    c.fillStyle("#ffd84a"); c.font("Anton-Regular", 64);
+    c.fillText(clockStr, 90, 158);
+    c.fillStyle("#f2ede2"); c.font("BarlowCondensed-ExtraBold", 24);
+    c.fillText("1:00 PM LAKAD", 90, 198);
+    c.fillStyle("#e83e33"); c.beginPath(); c.roundRect(22, 232, 136, 54, 24); c.fill();
+    c.fillStyle("#ffffff"); c.font("ArchivoBlack-Regular", 24);
+    c.fillText("SNOOZE", 90, 267);
+  });
+  g->add(decal(scr, 0.078, 0.154, {0, 0, 0.007}, {.emit = 0.95, .local = true}));
+  return g;
+}
+
+// ------------------------------------------------------------------ Bold 3-Second Muted-Friendly Top Hook Banner Card
+inline N hookBannerCard(const std::string& line1, const std::string& line2, vec3 at, double yaw = 0, double w = 1.05, double h = 0.30) {
+  Tex t = tex(760, 220, [line1, line2](Canvas& c) {
+    c.clearRect(0, 0, 760, 220);
+    // Bold Kwentukutu comic pill card (dark ink border + bright yellow fill)
+    c.fillStyle("#24191e"); c.beginPath(); c.roundRect(10, 12, 740, 196, 28); c.fill();
+    c.fillStyle("#ffd63a"); c.beginPath(); c.roundRect(20, 22, 720, 176, 22); c.fill();
+    c.fillStyle("#24191e"); c.font("ArchivoBlack-Regular", 44); c.textAlign("center");
+    c.fillText(line1, 380, 92);
+    c.fillStyle("#d92e27"); c.font("Anton-Regular", 68);
+    c.fillText(line2, 380, 170);
+  });
+  N d = decal(t, w, h, at, {.rot = {0, yaw, 0}, .emit = 1.0, .local = true});
+  return d;
+}
+
+// ------------------------------------------------------------------ Messenger GC Voice-Note / Chat Bubble Card
+inline N gcBubbleCard(const std::string& sender, const std::string& initial, const std::string& avatarHex,
+                      const std::string& quote, bool voiceNote, vec3 at, double yaw = 0, double w = 1.08, double h = 0.34) {
+  Tex t = tex(780, 246, [sender, initial, avatarHex, quote, voiceNote](Canvas& c) {
+    c.clearRect(0, 0, 780, 246);
+    // Drop shadow + dark comic ink outline + crisp Messenger white/blue card
+    c.fillStyle("#22181d"); c.beginPath(); c.roundRect(8, 12, 764, 224, 30); c.fill();
+    c.fillStyle("#fbf9f4"); c.beginPath(); c.roundRect(18, 22, 744, 204, 24); c.fill();
+    // Messenger blue top header strip ("GC: BARKADA LAKAD 1PM")
+    c.fillStyle("#1877f2"); c.beginPath(); c.roundRect(18, 22, 744, 54, 18); c.fill();
+    c.fillStyle("#ffffff"); c.font("ArchivoBlack-Regular", 26); c.textAlign("left");
+    c.fillText("GC: BARKADA LAKAD 1PM", 40, 58);
+    c.fillStyle("#ffdf4d"); c.textAlign("right");
+    c.fillText("1:00 PM", 738, 58);
+
+    // Circular sender avatar on left
+    c.fillStyle("#22181d"); c.beginPath(); c.arc(78, 152, 42, 0, 2 * PI); c.fill();
+    c.fillStyle(avatarHex); c.beginPath(); c.arc(78, 152, 36, 0, 2 * PI); c.fill();
+    c.fillStyle("#ffffff"); c.font("Anton-Regular", 44); c.textAlign("center");
+    c.fillText(initial, 78, 168);
+
+    // Sender name + optional Voice Note waveform pill
+    c.fillStyle("#22181d"); c.font("ArchivoBlack-Regular", 28); c.textAlign("left");
+    c.fillText(sender, 136, 122);
+    if (voiceNote) {
+      c.fillStyle("#1877f2"); c.beginPath(); c.roundRect(300, 94, 210, 34, 16); c.fill();
+      c.fillStyle("#ffffff"); c.font("BarlowCondensed-ExtraBold", 22); c.textAlign("center");
+      c.fillText(">  ||| ||| ||  0:04", 405, 118);
+    }
+
+    // Main bold quote text
+    c.fillStyle("#1b2130"); c.font("Anton-Regular", 48); c.textAlign("left");
+    c.fillText(quote, 136, 186);
+  });
+  return decal(t, w, h, at, {.rot = {0, yaw, 0}, .emit = 1.0, .local = true});
+}
+
+// ------------------------------------------------------------------ Messenger Sent-Photo Card (Fake Waiting Shed Proof!)
+inline N gcPhotoCard(vec3 at, double yaw = 0, double w = 0.96, double h = 0.42) {
+  Tex t = tex(680, 300, [](Canvas& c) {
+    c.clearRect(0, 0, 680, 300);
+    c.fillStyle("#22181d"); c.beginPath(); c.roundRect(8, 8, 664, 284, 26); c.fill();
+    c.fillStyle("#1877f2"); c.beginPath(); c.roundRect(18, 18, 644, 264, 20); c.fill();
+    c.fillStyle("#ffffff"); c.font("ArchivoBlack-Regular", 26); c.textAlign("left");
+    c.fillText("RENZ sent a photo", 38, 56);
+    c.fillStyle("#ffdf4d"); c.textAlign("right");
+    c.fillText("WAITING SHED", 642, 56);
+    // Mini cartoon waiting shed photo thumbnail inside!
+    c.fillStyle("#9fd0f5"); c.beginPath(); c.roundRect(36, 72, 608, 188, 14); c.fill();
+    c.fillStyle("#6a737d"); c.fillRect(36, 206, 608, 54);          // road
+    c.fillStyle("#e8cf58"); c.fillRect(36, 198, 608, 10);          // yellow curb
+    c.fillStyle("#2f68a8"); c.fillRect(150, 96, 380, 32);          // waiting shed roof
+    c.fillStyle("#ffffff"); c.font("Anton-Regular", 22); c.textAlign("center");
+    c.fillText("WAITING SHED", 340, 120);
+    c.fillStyle("#3d4552"); c.fillRect(172, 128, 16, 74); c.fillRect(492, 128, 16, 74);
+    c.fillStyle("#e6a23c"); c.fillRect(216, 174, 248, 22);         // bench
+    // Subtle 2nd-watch clue: old camera date stamp ("NOV 2024") in bottom-right corner!
+    c.fillStyle("rgba(34,24,29,0.74)"); c.beginPath(); c.roundRect(472, 224, 158, 28, 7); c.fill();
+    c.fillStyle("#ffd84a"); c.font("BarlowCondensed-ExtraBold", 20); c.textAlign("center");
+    c.fillText("NOV 12, 2024", 551, 245);
+  });
+  return decal(t, w, h, at, {.rot = {0, yaw, 0}, .emit = 1.0, .local = true});
 }
 
 }  // namespace ph

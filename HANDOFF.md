@@ -1,6 +1,6 @@
-# Session Handoff — Stickman Stories PH (`Kwentukutu` Launched + Episode 1 Live on FB Reels!)
+# Session Handoff — Stickman Stories PH (`Kwentukutu` Ep 1 & Ep 2 LIVE on FB Reels!)
 
-> **Status:** **OFFICIAL LAUNCH COMPLETE!** Facebook Page **`Kwentukutu` (`@kwentukutu`)** is **LIVE** (`Digital creator`) with full cohesive brand kit (`brand/kwentukutu/`), and **Episode 1 (`"Lagi Siyang Nakatitig Sa'kin"`)** is **PUBLISHED** as a `1080×1920 30fps` 9:16 Facebook Reel (`ep001_nakatitig_kwentukutu.mp4` + custom Split Dual-POV thumbnail + copyright-clean `© Your reel is safe to publish!`). Ready for **Episode 2**!
+> **Status:** **2 EPISODES LIVE!** Facebook Page **`Kwentukutu` (`@kwentukutu`)** is live with **Episode 1 (`"Lagi Siyang Nakatitig Sa'kin"`, `73s`)** AND **Episode 2 (`"OTW Na Ako, Promise!"`, `40.93s` upgraded viral flow)** published as `1080×1920 30fps` 9:16 Facebook Reels with matching Split-Frame thumbnails, `@kwentukutu` watermark, rotated hashtags, and pinned comments! GitHub repo synced at `https://github.com/kimetsu-slayer/stickman-skill` (`cartoon-shorts/` strictly gitignored). Ready for **Episode 3**!
 
 ---
 
@@ -29,15 +29,16 @@ Run via `.\.venv\Scripts\python.exe "cartoon-shorts\scripts\short.py" check`:
     - **7 Starter Characters:** `marco`, `claire`, `kuya`, `nanay`, `tatay`, `paolo`, `bea`
     - **8 Modular Swappable Outfits:** `SchoolBoy`, `SchoolGirl`, `CasualTee`, `Hoodie`, `PambahaySando`, `DasterApron`, `PoloBarong`, `DriverTee` *(standing height stays consistent automatically across skirt/dress vs. trousers)*
     - **4 Mix Skin Tones:** `Fair`, `Warm`, `Moreno`, `DeepTan`
-  - `assets_ph/pinoy_props.h` — **BUILT & VERIFIED!** (`yellowPad`, `umbrella`, `smartphone`, `backpack`, `openBackpack`, `fallenYellowPad`, `monoblocChair`, `schoolArmchair`, live spinning `electricFan`, `coffeeMug`).
+  - `assets_ph/pinoy_props.h` — **BUILT & VERIFIED!** (`yellowPad`, `umbrella`, `smartphone`, `backpack`, `openBackpack`, `fallenYellowPad`, `monoblocChair`, `schoolArmchair`, live spinning `electricFan` w/ optional `oscillate`, `coffeeMug`, **`tabo`**, **`timba`**, **`pinoyMealPlate`**, **`patisBottle`**, **`bathTowel`**, **`alarmClock`**, **`alarmPhone`**, **`hookBannerCard`**, **`gcBubbleCard`**, **`gcPhotoCard`**).
   - `assets_ph/pinoy_school.h` — **BUILT & VERIFIED!** (`schoolHallway`, `schoolClassroom` w/ full back wall + `"CLEANERS OF THE DAY"` board, rainy/dry `waitingShed` with `w.shelter`).
-  - `assets_ph/pinoy_rooms.h` — **BUILT & VERIFIED!** (`pinoySala`, `pinoyBedroom`).
+  - `assets_ph/pinoy_rooms.h` — **BUILT & VERIFIED!** (`pinoySala`, `pinoyBedroom`, parameterized daytime **`pinoyBedroomStyled`**, tiled Pinoy bathroom **`pinoyCR`** w/ chrome shower/gripo, frosted jalousie window, soap shelf, towel rail & red `timba`).
   - `assets_ph/pinoy_vehicles.h` — **BUILT & VERIFIED!** (3D driving Philippine `jeepney` with stainless hood, route signboards & live `roll()` spinning wheels).
   - `assets_ph/pinoy_street.h` — **BUILT & VERIFIED!** (`pinoyStreet` with `"ALING NENA'S SARI-SARI STORE"`, utility poles + sagging wires, yellow/black curb & pastel PH houses).
 - `brand/kwentukutu/` — **Official Brand Identity & Thumbnail System (`Kwentukutu` / `@kwentukutu`):**
   - `BRAND_DESIGN_SYSTEM.md` — Locked thumbnail design spec (split-frame layout, bundled fonts, colors, safe zones), anti-theft FFmpeg watermark command, and Facebook Reels algorithm/upload checklist!
-  - `profile_photo_1080x1080.png`, `cover_photo_1640x624.png`, `watermark_1080x1920.png`, `ep001_thumbnail_1080x1920.png`.
+  - `profile_photo_1080x1080.png`, `cover_photo_1640x624.png`, `watermark_1080x1920.png`, `ep001_thumbnail_1080x1920.png`, **`ep002_thumbnail_1080x1920.png`**.
 - `films/` — All C++ episode scenes (`.cpp`, `<film>_props.cpp`, `<film>_timing.txt`, `out/`). **Never create films inside `cartoon-shorts/`.**
+  - **`films/ep002_otw.cpp`** → **`films/out/ep002_otw/ep002_otw_kwentukutu.mp4`** (**PUBLISHED EPISODE 2!** `1080×1920 30fps`, `40.93s`, upgraded viral flow: `0:00.05` loud hook + 3s muted-friendly banner, ping-pong Messenger GC lies, tiled `pinoyCR` + `tabo`/`timba`, red twin-bell alarm clock, 3D camera pull-out electric fan twist + tabo wink callback; script in `content/page2-comedy/ep002-otw-na-ako.md`, audio in `audio/episodes/p2-ep002/{voice.wav,master_mix.wav,words.json}`).
   - **`films/ep001_nakatitig.cpp`** → **`films/out/ep001_nakatitig/ep001_nakatitig_kwentukutu.mp4`** (**PUBLISHED EPISODE 1!** `1080×1920 30fps`, `73.00s`, watermarked HD master; script in `content/page2-comedy/ep001-lagi-siyang-nakatitig.md`, audio in `audio/episodes/p2-ep001/{voice.wav,master_mix.wav,words.json}`).
   - `films/kwentukutu_brand.cpp` — Custom 3D C++ studio renders for `Kwentukutu` profile photo, cover banner, and Episode 1 thumbnail.
   - `films/pa_cool_test.cpp` → `films/out/pa_cool_test/pa_cool_test.mp4` (verified 8.1s 4-shot benchmark).
@@ -92,6 +93,10 @@ Run via `.\.venv\Scripts\python.exe "cartoon-shorts\scripts\short.py" check`:
 
 ---
 
-## 6. Exact Resume Point
-1. **Monitor `Kwentukutu` Episode 1 Performance (First 24–48h):** Check watch time, completion rate, shares, and comments on `facebook.com/kwentukutu`!
-2. **Next Milestone — Episode 2 for `Kwentukutu` (Aim for 3–4 Reels/week!):** Pick next anthology Pinoy comedy concept (e.g., Concept B *"Hinihintay Niya Ako Tuwing Uwian"* holdaper-panic dual-POV, *"Para Po! Pero Hindi Narinig ng Driver"*, or a fresh Pinoy family/barkada/office comedy with DIFFERENT characters from `assets_ph/`), generate Google AI Studio Multi-Speaker TTS, build any new needed props/characters, run 6-Gate QC, and package with matching `Kwentukutu` watermark + thumbnail!
+## 6. Exact Resume Point & Data-Backed Lessons Learned (From Ep 1 FB Insights → Applied in Ep 2!)
+1. **Ep 1 → Ep 2 Retention Upgrades (Keep Using on Ep 3+!):**
+   - Ep 1 FB Insights (`351` views, `0.00%` hide rate, flat retention `0:15→1:10` once hooked!) revealed a **`0:02` hook cliff** (58% swiped before 0:03) + `21%` avg watched on `73s` + `0` shares/comments.
+   - **Upgraded Viral Flow (Locked for Ep 2+):** Start at `0:00.05` with loud in-media-res energy + **3s muted-friendly top hook banner** (below `@kwentukutu` at `10.8%`), deliver **first laugh by `0:06–0:08`**, target **`40–52s`** tight zero-filler comedy for early page growth, use **2 Core + 3 Fresh Topic rotated hashtags** (never copy-paste identical tags!), and **always post & pin a non-bait question comment within 1 minute**.
+   - **C++ Gotchas Newly Fixed (`assets_ph/pinoy_cast.h`):** Non-car seated poses (`pose = "driveFront"`, `.seated = true`, without `seatDriver()`) now automatically hide the car seatbelt (`if (!ring.on) now.f.belt = false;`); always set `.talk = "off"` on characters who aren't currently speaking on the audio track!
+2. **Compare Ep 1 vs. Ep 2 FB Reels Insights (After 24h):** Check 3-second hold rate, Average % Watched, Shares (Messenger GC sends), and Comments on `facebook.com/kwentukutu`!
+3. **Next Milestone — Episode 3 for `Kwentukutu`:** Pick the next 18–45yo hyper-relatable Pinoy comedy (e.g., **`"PARA PO! (Pero Mahina ang Boses)"`** showcasing our 3D driving `jeepney` + `pinoyStreet`, OR **`"Utos ni Nanay sa Tindahan"`** at Aling Nena's Sari-Sari Store), apply the `40–50s` `0:00.05` hook + `0:06` first-laugh formula, run 6-Gate QC, and package with matching `Kwentukutu` watermark + Split-Frame thumbnail!
